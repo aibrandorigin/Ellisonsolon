@@ -31,7 +31,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
   onOpenTour,
   onFilterBedrooms,
 }) => {
-  const { propertyInfo } = usePropertyData();
+  const { propertyInfo, specialOffers } = usePropertyData();
 
   // Prevent background scroll and attach Escape key listener
   useEffect(() => {
@@ -127,10 +127,13 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-[11px] uppercase tracking-wider font-extrabold text-[#17222d]">
-                  Limited Time Special
+                  {specialOffers[0]?.badge || 'Limited Time Special'}
                 </div>
                 <div className="text-xs font-bold text-[#233242] mt-0.5 leading-snug">
-                  Up to 1 Month Free Rent on Select Units
+                  {specialOffers[0]?.title || 'GET $1,200 OFF RENT ON 2 & 3 BEDROOM APARTMENTS!'}
+                </div>
+                <div className="text-[10px] text-[#233242]/75 mt-0.5 italic">
+                  {specialOffers[0]?.terms || 'Terms & conditions apply.'}
                 </div>
               </div>
             </div>

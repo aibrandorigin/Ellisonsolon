@@ -9,7 +9,7 @@ interface FloatingSidebarProps {
 }
 
 export const FloatingSidebar: React.FC<FloatingSidebarProps> = ({ onOpenSpecials, onOpenTour }) => {
-  const { propertyInfo, submitEnquiry } = usePropertyData();
+  const { propertyInfo, specialOffers, submitEnquiry } = usePropertyData();
   const [isOpen, setIsOpen] = useState(false);
   const [quickQuestionOpen, setQuickQuestionOpen] = useState(false);
   const [quickName, setQuickName] = useState('');
@@ -101,7 +101,12 @@ export const FloatingSidebar: React.FC<FloatingSidebarProps> = ({ onOpenSpecials
               </div>
               <div className="flex-1">
                 <div className="text-xs font-bold text-white leading-tight">Leasing Specials</div>
-                <div className="text-[10px] text-[#FAF0D7]/90">Up to 1 Month Free Rent on Select Units</div>
+                <div className="text-[10px] text-[#FAF0D7]/90 leading-snug">
+                  {specialOffers[0]?.title || 'GET $1,200 OFF RENT ON 2 & 3 BEDROOM APARTMENTS!'}
+                </div>
+                <div className="text-[9px] text-[#FAF0D7]/70 mt-0.5">
+                  {specialOffers[0]?.terms || 'Terms & conditions apply.'}
+                </div>
               </div>
             </button>
 

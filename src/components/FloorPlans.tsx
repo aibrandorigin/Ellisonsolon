@@ -227,9 +227,11 @@ export const FloorPlans: React.FC<FloorPlansProps> = ({
                     </span>
                     <span className="text-xs text-stone-500 font-normal"> / month</span>
                   </div>
-                  <div className="text-right">
-                    <span className="text-xs text-amber-800 font-semibold bg-amber-50 border border-amber-200/60 px-2 py-0.5 rounded-md">Special Eligible</span>
-                  </div>
+                  {plan.bedrooms >= 2 && (
+                    <div className="text-right">
+                      <span className="text-xs text-amber-800 font-semibold bg-amber-50 border border-amber-200/60 px-2 py-0.5 rounded-md">$1,200 Off Special</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Interactive Action Buttons */}

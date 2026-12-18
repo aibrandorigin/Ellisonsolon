@@ -18,7 +18,10 @@ export const Header: React.FC<HeaderProps> = ({
   mobileMenuOpen: controlledMobileMenuOpen,
   setMobileMenuOpen: setControlledMobileMenuOpen,
 }) => {
-  const { propertyInfo } = usePropertyData();
+  const { propertyInfo, specialOffers } = usePropertyData();
+  const primarySpecial = specialOffers[0];
+  const announcementTitle = primarySpecial?.title || 'GET $1,200 OFF RENT ON 2 & 3 BEDROOM APARTMENTS!';
+  const announcementTerms = primarySpecial?.terms || 'Terms & conditions apply.';
   const [internalMenuOpen, setInternalMenuOpen] = useState(false);
 
   const isMenuOpen = controlledMobileMenuOpen !== undefined ? controlledMobileMenuOpen : internalMenuOpen;
@@ -40,8 +43,13 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] uppercase font-bold tracking-wider bg-[#c5a880]/30 text-[#FAF0D7] border border-[#c5a880]/50 shrink-0">
               Special
             </span>
-            <span className="hidden sm:inline truncate">Up to 1 Month Free on select 2 & 3 Bedroom Floor Plans!</span>
-            <span className="sm:hidden text-[11px] truncate font-medium">Up to 1 Month Free on Select Units!</span>
+            <span className="hidden sm:inline truncate">
+              {announcementTitle}
+              {announcementTerms && (
+                <span className="text-[#FAF0D7]/75 font-normal ml-1.5">{announcementTerms}</span>
+              )}
+            </span>
+            <span className="sm:hidden text-[11px] truncate font-medium">{announcementTitle}</span>
           </div>
           <div className="flex items-center gap-2.5 sm:gap-4 text-[11px] shrink-0">
             <button

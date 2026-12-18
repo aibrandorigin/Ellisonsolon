@@ -68,7 +68,7 @@ export const SpecialsModal: React.FC<SpecialsModalProps> = ({ isOpen, onClose, o
             Current Move-In Specials
           </h2>
           <p className="text-slate-200 text-xs sm:text-sm mt-1">
-            Apply these verified promotional codes during leasing or mention to our staff on your tour.
+            Mention this special during leasing or ask our team on your tour for full details.
           </p>
         </div>
 
